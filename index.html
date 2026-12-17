@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5e5b"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
+<title>灵感库 · 随手记</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:580px;background:#faf9f6;color:#22201d;font:16px/1.55 system-ui;padding:18px 17px calc(110px + env(safe-area-inset-bottom))}
+header,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1{font-size:22px;margin:0 auto 0 0}h2{font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #dfdcd2;border-radius:13px;padding:10px 13px;min-height:45px;max-width:100%}
+button{cursor:pointer;font-weight:550;font-size:14px}input,textarea,.full{width:100%;margin:6px 0}textarea{resize:vertical;display:block}
+.primary,[aria-pressed=true]{color:white;background:#1f5e5b;border-color:#1f5e5b}#save{padding:15px;font-size:17px}
+#read{color:#1f5e5b;background:#e6f2f1;border-color:#badbd4;margin:12px 0 16px}
+label,small,output{display:block;font-size:14px;color:#6e685f;margin:12px 0 6px}
+output{color:#1f5e5b}#folders button{border-radius:25px}article,#banner{padding:16px;background:white;border:1px solid #e6e2d8;border-radius:18px;margin:12px 0}
+#banner{background:#fff4d9}p,a,article,output,#clean{overflow-wrap:anywhere;white-space:pre-wrap}a{color:#1f5e5b}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #e6e2d8;padding:9px 12px calc(9px + env(safe-area-inset-bottom));justify-content:center}
+nav button{border:0;flex:1;max-width:180px}#domains{flex:1}#domains button{flex:1}#results select{float:right}
+</style>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><h1>💡 灵感库</h1><button id="lock">🙈 手机私密锁</button><button id="sync">⇅ 同步</button></header>
+<output id="notice" role="status"></output>
+<section id="capture">
+<button id="read" class="full">📋 一键读取剪贴板</button>
+<article id="banner" hidden><strong id="detected"></strong><p id="candidate"></p>
+<button id="append" class="primary" hidden>＋ 追加到当前卡片</button>
+<button id="accept" class="primary">是，带入录入</button> <button id="dismiss">忽略</button></article>
+</section>
+<div class="row" id="domains"></div>
+<section id="entry">
+<label>收进目录</label><div class="row" id="folders"></div>
+<label>亮点描述<textarea id="note" rows="4" placeholder="哪里打动了你？"></textarea></label>
+<input id="tags" placeholder="#标签 / 角色" aria-label="标签与角色">
+<textarea id="raw" rows="2" placeholder="可粘贴分享口令或链接" aria-label="分享原文"></textarea>
+<small id="clean"></small><button id="save" class="primary full">入库并同步</button>
+</section>
+<section id="library" hidden>
+<input type="search" id="q" placeholder="关键词、#标签、date:日期" aria-label="查库">
+<div class="row"><select id="folder" aria-label="目录"></select><select id="status" aria-label="状态"></select><select id="platform" aria-label="来源平台"></select></div>
+<small id="expansion"></small><div id="results"></div>
+</section>
+<section id="settings" hidden>
+<h2>与工作室配对</h2><p id="paired"></p>
+<p>在电脑灵感库打开「手机配对向导」，扫描二维码，或将配对码粘贴到这里。配对码含密钥，请勿转发。</p>
+<textarea id="code" rows="4" placeholder="VAULTPAIR1:…" aria-label="配对码"></textarea>
+<button id="pair" class="primary full">配对并拉取灵感</button>
+<p>离线也能录入和查库。恢复网络后，点右上角「同步」。</p>
+</section>
+<nav><button data-tab="entry">＋ 录入</button><button data-tab="library">🗂️ 查库</button><button data-tab="settings">⚙ 配对</button></nav>
+</body></html>
